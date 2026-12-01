@@ -6,30 +6,25 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = fileURLToPath(new URL('..', import.meta.url));
-const photo = readFileSync(root + 'public/aaron-320.webp').toString('base64');
-const dm = readFileSync(root + 'node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2').toString('base64');
+const font = readFileSync(root + 'node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2').toString('base64');
+const photo = readFileSync(root + 'public/aaron-hero-560.webp').toString('base64');
 
-const chip = (t, x, y, main) => `<b style="left:${x}%;top:${y}%;${main ? 'background:#b8231b;font-size:20px;padding:5px 14px' : ''}">${t}</b>`;
 const html = `<!doctype html><html><head><style>
-@font-face{font-family:D;src:url(data:font/woff2;base64,${dm});font-weight:100 1000}
-*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#fafafa;font-family:D;color:#111;padding:48px}
-.c{height:534px;background:#fff;border:2px solid #ececec;border-radius:28px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.band{background:#b8231b;color:#fff;display:flex;align-items:center;gap:30px;padding:40px 48px}
-.av{width:132px;height:132px;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 0 0 4px #fff}
-h1{margin:0;font-size:68px;font-weight:600;line-height:1}
-.band p{margin:10px 0 0;font-size:30px}
-.body{display:grid;grid-template-columns:1fr 1fr 250px;gap:0 36px;padding:34px 48px}
-dt{font-size:34px}dd{margin:4px 0 22px;color:#6b6b6b;font-size:22px}
-.p{position:relative;background:#f2f2f2;border-radius:10px;height:228px}
-.p b{position:absolute;transform:translate(-50%,-50%);background:#6b6b6b;color:#fff;font-size:16px;padding:4px 11px;border-radius:999px}
-.p i{position:absolute;left:0;right:0;top:50%;border-top:3px solid #fff}
-</style></head><body><div class="c">
-<div class="band"><img class="av" src="data:image/webp;base64,${photo}"><div><h1>Aaron Adams</h1><p>Operations · Sales · Marketing · Programs</p></div></div>
-<div class="body">
-<dl style="margin:0"><dt>Atlanta, GA</dt><dd>Based in</dd><dt>Founder</dt><dd>NXT, 2023 to now</dd></dl>
-<dl style="margin:0"><dt>+110%</dt><dd>Enrollment in one week</dd><dt>125,000+</dt><dd>Inventory items tracked</dd></dl>
-<div class="p"><i></i>${chip('SAL',27,20)}${chip('MKT',73,20)}${chip('OPS',50,44,true)}${chip('PRG',24,66)}${chip('PTN',76,66)}${chip('GM',50,85)}</div>
-</div></div></body></html>`;
+@font-face{font-family:I;src:url(data:font/woff2;base64,${font});font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#fff;font-family:I;color:#1d1d1f;overflow:hidden;position:relative;letter-spacing:-.02em}
+.t{position:absolute;left:84px;top:150px;width:680px}
+.e{font-size:34px;font-weight:600;margin:0 0 6px}
+h1{margin:0;font-size:112px;font-weight:800;letter-spacing:-.055em;line-height:1}
+.s{margin:28px 0 0;font-size:30px;font-weight:500;color:#424245}
+.s2{margin:10px 0 0;font-size:26px;color:#6e6e73}
+.p{position:absolute;right:40px;bottom:-40px;width:430px;-webkit-mask-image:linear-gradient(#000 80%,transparent)}
+.dots{position:absolute;left:84px;bottom:70px;display:flex;gap:14px}
+.dots i{width:30px;height:30px;border-radius:50%}
+</style></head><body>
+<div class="t"><p class="e">Aaron Adams</p><h1>Hello, I'm<br>Aaron.</h1><p class="s">Operations, sales, marketing and programs.</p><p class="s2">Atlanta metro, GA · hireaaronadams.com</p></div>
+<img class="p" src="data:image/webp;base64,${photo}">
+<div class="dots"><i style="background:#0071e3"></i><i style="background:#e3542b"></i><i style="background:#bf4bd8"></i><i style="background:#1d9a5b"></i></div>
+</body></html>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

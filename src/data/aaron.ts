@@ -63,6 +63,8 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/aaron-adams96/',
   resumePdf: '/AaronAdamsResume2026.pdf',
   photo: '/aaron-320.webp',
+  heroPhoto: '/aaron-hero-1000.webp',
+  heroPhotoSmall: '/aaron-hero-560.webp',
   photoSmall: '/aaron-160.webp',
   positioning:
     'I build and run the operations that keep a business moving: process design, inventory and supply chain, hiring and staffing, fulfillment, and the systems that connect them.',
@@ -306,16 +308,43 @@ export const seo = {
 };
 
 /**
- * Roles Aaron is open to, shown like positions on a player profile.
- * x/y place each chip on the pitch diagram (percent from left/top).
+ * Roles Aaron is open to. Shown as a color picker ("Four roles. One operator.").
+ * Every blurb and proof line comes from his resume.
  */
-export const positions = {
-  primary: { code: 'OPS', name: 'Operations', x: 50, y: 44 },
-  others: [
-    { code: 'SAL', name: 'Sales', x: 27, y: 20 },
-    { code: 'MKT', name: 'Marketing', x: 73, y: 20 },
-    { code: 'PRG', name: 'Programs', x: 24, y: 64 },
-    { code: 'PTN', name: 'Partnerships', x: 76, y: 64 },
-    { code: 'GM', name: 'General management', x: 50, y: 82 },
-  ],
-};
+export type Role = { id: string; name: string; color: string; blurb: string; proof: string; from: string };
+export const roles: Role[] = [
+  {
+    id: 'ops',
+    name: 'Operations',
+    color: '#0071e3',
+    blurb: 'Process design, scheduling, inventory and supply chain, cost control, vendors and logistics.',
+    proof: 'Built the whole NXT operation: partnerships, staffing, training, logistics (housing, food and equipment), supply chain and marketing.',
+    from: 'NXT · Founder & Operator',
+  },
+  {
+    id: 'sales',
+    name: 'Sales',
+    color: '#e3542b',
+    blurb: 'Prospecting, sales calls, understanding what a customer needs, and moving deals to contract.',
+    proof: 'Started NXT with only an idea and made it profitable in year one by finding and closing my own customers.',
+    from: 'NXT · Founder & Operator',
+  },
+  {
+    id: 'marketing',
+    name: 'Marketing',
+    color: '#bf4bd8',
+    blurb: 'Customer acquisition, partnerships and referrals, digital marketing and analytics, retention.',
+    proof: 'A targeted marketing push raised enrollment 110% in one week.',
+    from: 'NXT · Founder & Operator',
+  },
+  {
+    id: 'programs',
+    name: 'Programs',
+    color: '#1d9a5b',
+    blurb: 'Planning and running programs end to end: schedules, staff, logistics, and every day starting on time.',
+    proof: 'Planned and ran programming and daily logistics for 1,100+ participants.',
+    from: 'WinShape Camps · Operations & Logistics Assistant',
+  },
+];
+/** Also a fit for: */
+export const alsoRoles = ['Partnerships', 'General management'];

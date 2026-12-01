@@ -2,19 +2,16 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Not found · Aaron Adams" description="This page doesn't exist." noindex>
-  <div class="nf">
-    <div class="nf-card">
-      <p class="nf-k">404</p>
-      <h1>Offside. This page doesn't exist.</h1>
-      <p>Everything else is still on the profile.</p>
-      <p class="nf-links"><a href="/">Back to the profile</a><a href="/resume">Plain-text resume</a></p>
-    </div>
-  </div>
+  <section class="nf">
+    <p class="nf-k">404</p>
+    <h1>This page took a different route.</h1>
+    <p>Everything else is right where you left it.</p>
+    <p class="nf-links"><a class="pill" href="/">Back to the homepage</a><a class="more" href="/resume">Plain-text resume</a></p>
+  </section>
 </Base>
 <style>
-  .nf { max-width: 40rem; margin: 0 auto; padding: 12vh 1rem; }
-  .nf-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2rem 1.5rem; }
-  .nf-k { margin: 0; color: var(--team); font-weight: 700; }
-  h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1; margin: .4rem 0 .75rem; }
-  .nf-links { display: flex; gap: 1.25rem; font-weight: 600; }
+  .nf { max-width: 40rem; margin: 0 auto; padding: 16vh 1.25rem 18vh; text-align: center; }
+  .nf-k { margin: 0; color: var(--muted); font-weight: 600; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; margin: .4rem 0 1rem; }
+  .nf-links { display: flex; gap: 1.5rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
 </style>

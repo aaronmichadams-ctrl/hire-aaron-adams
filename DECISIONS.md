@@ -1,6 +1,48 @@
 # Decisions
 
-> **Current design: the player profile (Nov 2026).** Everything below the profile section describes earlier versions (the canvas, the whiteboard, and the kitchen ideas before them) and is kept as history.
+> **Current design: the product page (Dec 2026).** Everything below this section describes earlier versions (the player profile, the canvas, the whiteboard, the kitchen ideas) and is kept as history.
+
+## The product page
+
+**Aaron's brief:** make it look like something Apple, Microsoft or a well-known design firm would make, starting from apple.com/macbook-neo, and pull pieces from 5+ sites.
+
+**Where each piece comes from** (each site was opened in a browser and studied before building):
+
+| Piece on the site | Borrowed from |
+| --- | --- |
+| Sticky name bar with section links and a small blue "Resume" pill | Apple product pages (the "MacBook Neo · Overview · Tech Specs · Buy" bar) |
+| Centered hero: small name above a huge bold "Hello, I'm Aaron.", pill buttons, one line of facts, then the photo as the "product" fading into the page | Apple, MacBook Neo ("Hello, Neo.") |
+| "Get the highlights." horizontal card carousel with the dot-and-pill pager and round arrow buttons | Apple, MacBook Neo |
+| "Four roles. One operator." color picker: four swatches, pick one, the panel changes | Apple's color pickers ("Four stunning colors. One durable design.") crossed with Microsoft's "Find your Surface" pick-a-model cards |
+| Big centered section heads with a gray eyebrow ("Experience / 8 years of running the day-to-day.") | Apple ("Performance / The muscle for your hustle.") |
+| Two-tone statement, black then gray, and the thin-weight stat row under a hairline | Stripe ("Financial infrastructure to grow your revenue." and its 135+ / $1.9T / 99.999% row) |
+| Dark "How I work" section: title left, lede right, "FIG 0.1" mono labels and line-art icons in ruled columns | Linear |
+| "Things I've started" grid: bold typographic tiles with a short caption underneath | Pentagram's project grid |
+| Current and Former tabs over the job list, and the three-column footer with a base row | Airbnb |
+| Rows that open with a round "+" | Linear's feature lists and Apple's FAQ rows |
+| "Specs." label-left, value-right table | Apple tech specs pages |
+
+**What it deliberately doesn't copy:** no logos, product names or photography from those sites. The type is the system font (San Francisco on Apple devices) with Inter elsewhere, and the only photo is Aaron's.
+
+**Positions and job history carried over from the last version:** the roles he's open to (Operations, Sales, Marketing, Programs; also Partnerships and General management) and the current/former job split.
+
+**Conventions broken on purpose:**
+1. **The "About me" paragraph:** replaced by a two-tone statement. *Why:* the first line is the takeaway in black, and the gray rest is there for anyone who wants more.
+2. **The skills list:** replaced by a color picker of roles. *Why:* a recruiter picks the seat they're hiring for and sees one proof point for it, instead of scanning a keyword list.
+3. **The timeline:** replaced by Current/Former tabs with rows that expand. *Why:* the current job is the first thing you see, and everything else is one tap away.
+
+**Works without JavaScript:**
+- The role picker is pure HTML and CSS (radio buttons).
+- The carousel is a native swipe or scroll.
+- With JS off, the tabs show both lists, and nothing is hidden behind an animation. With reduced motion, the fade-ins and smooth scrolling are off.
+
+**Photo:** the near-white background of the headshot is flood-filled to pure white from the edges, so there's no visible box on the white page or the share image.
+
+**Checks:**
+- Lighthouse (mobile): 100 performance, 100 accessibility, 100 best practices, 100 SEO on `/` and `/resume`.
+- Keyboard: the role picker works with arrow keys, the tabs follow the ARIA tabs pattern, and the carousel has arrow buttons and dots.
+- Phone: no sideways scrolling at 375px.
+- Print: 2 pages.
 
 ## The player profile
 

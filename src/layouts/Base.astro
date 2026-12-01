@@ -1,6 +1,6 @@
 ---
 import { person, seo } from '../data/aaron';
-import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
 
 interface Props {
@@ -25,6 +25,7 @@ const href = (hash: string) => (onHome ? hash : `/${hash}`);
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {onHome && <link rel="preload" as="image" href={person.heroPhotoSmall} imagesrcset={`${person.heroPhotoSmall} 560w, /aaron-hero-760.webp 760w, ${person.heroPhoto} 1000w`} imagesizes="(min-width: 760px) 520px, 80vw" />}
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content={person.name} />
@@ -34,7 +35,7 @@ const href = (hash: string) => (onHome ? hash : `/${hash}`);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Aaron Adams profile card: operations, sales, marketing and programs, Atlanta metro, GA." />
+    <meta property="og:image:alt" content="Hello, I'm Aaron. Operations, sales, marketing and programs. Atlanta metro, GA." />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -52,27 +53,51 @@ const href = (hash: string) => (onHome ? hash : `/${hash}`);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="top">
-      <a class="top-logo" href="/">AARON ADAMS</a>
-      <nav class="top-nav" aria-label="Sections">
-        <a href={href('#career')}>Career</a>
-        <a href={href('#highlights')}>Highlights</a>
-        <a href={href('#started')}>Ventures</a>
-      </nav>
-      <a class="top-round" href={person.linkedin} rel="noopener" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9v9.5M6.5 5.5v.01M10.5 18.5v-6a3 3 0 0 1 6 0v6M10.5 12.5v6" /></svg>
-      </a>
-      <a class="top-round" href={`mailto:${person.email}`} aria-label="Email">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 6 8-6M4 6h16v12H4z" /></svg>
-      </a>
-      <a class="top-cta" href={person.resumePdf} download>Resume</a>
+    <header class="subnav">
+      <div class="subnav-in">
+        <a class="subnav-name" href="/">Aaron Adams</a>
+        <nav class="subnav-links" aria-label="Sections">
+          <a href={href('#highlights')}>Highlights</a>
+          <a href={href('#roles')}>Roles</a>
+          <a href={href('#experience')}>Experience</a>
+          <a href={href('#specs')}>Specs</a>
+        </nav>
+        <a class="pill pill-sm" href={person.resumePdf} download>Resume</a>
+      </div>
     </header>
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="foot">
-      <p><strong>Aaron Adams</strong> · {person.location}</p>
-      <p><a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.phoneHref}>{person.phone}</a> · <a href="/resume">Plain-text resume</a></p>
+      <div class="foot-in">
+        <div class="foot-cols">
+          <div>
+            <h2>Contact</h2>
+            <a href={`mailto:${person.email}`}>{person.email}</a>
+            <a href={person.phoneHref}>{person.phone}</a>
+            <a href={person.linkedin} rel="noopener">LinkedIn</a>
+          </div>
+          <div>
+            <h2>Profile</h2>
+            <a href={href('#highlights')}>Highlights</a>
+            <a href={href('#roles')}>Roles</a>
+            <a href={href('#experience')}>Experience</a>
+            <a href={href('#started')}>Things I've started</a>
+          </div>
+          <div>
+            <h2>Resume</h2>
+            <a href={person.resumePdf} download>Download PDF</a>
+            <a href="/resume">Plain-text resume</a>
+          </div>
+        </div>
+        <div class="foot-base">
+          <p>© 2026 Aaron Adams · {person.location}</p>
+          <p class="foot-icons">
+            <a href={person.linkedin} rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9v9.5M6.5 5.5v.01M10.5 18.5v-6a3 3 0 0 1 6 0v6M10.5 12.5v6" /></svg></a>
+            <a href={`mailto:${person.email}`} aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8 6 8-6M4 6h16v12H4z" /></svg></a>
+          </p>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
