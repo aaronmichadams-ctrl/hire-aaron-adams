@@ -348,3 +348,44 @@ export const roles: Role[] = [
 ];
 /** Also a fit for: */
 export const alsoRoles = ['Partnerships', 'General management'];
+
+/**
+ * Sites Aaron has built. Shown on the hidden /portfolio page (direct link only).
+ * Descriptions come from each site's own copy. Screenshots live in public/portfolio/.
+ */
+export type BuiltSite = { id: string; name: string; url: string; domain: string; kind: string; summary: string; detail: string; builtWith: string; accent: string };
+export const builtSites: BuiltSite[] = [
+  {
+    id: 'mobili',
+    name: 'Mobili',
+    url: 'https://www.rentmobili.com',
+    domain: 'rentmobili.com',
+    kind: 'Marketplace',
+    summary: 'A peer-to-peer furniture rental marketplace.',
+    detail: 'Rent furniture from local owners for 3, 6 or 12 months, or list what is sitting in storage. Pre-launch, with 2027 pilots planned in Atlanta, Boston and New York City.',
+    builtWith: 'Next.js on Vercel',
+    accent: '#1f2a44',
+  },
+  {
+    id: 'newground',
+    name: 'New Ground Foundation',
+    url: 'https://www.newgroundfoundation.org',
+    domain: 'newgroundfoundation.org',
+    kind: 'Nonprofit',
+    summary: 'A 15-acre farm and purpose-driven event venue in Canton, GA.',
+    detail: 'Venue rentals, a farm shop and events, with proceeds supporting young adults aging out of foster care.',
+    builtWith: 'Wix',
+    accent: '#3c5a50',
+  },
+  {
+    id: 'nxt',
+    name: 'NXT Soccer',
+    url: 'https://www.nxtsoccer.com',
+    domain: 'nxtsoccer.com',
+    kind: 'My company',
+    summary: 'Soccer training, camps and club partnerships.',
+    detail: 'Elite training, high-impact camps and club partnerships built to pro-academy standards and rooted in the community. Camp sign-ups, partner pages and a shop.',
+    builtWith: 'Wix',
+    accent: '#0a7326',
+  },
+];

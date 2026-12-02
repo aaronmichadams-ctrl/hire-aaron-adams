@@ -7,6 +7,7 @@ Personal hiring site for Aaron Adams, built like a flagship product page, with p
 | Path | What it is |
 | --- | --- |
 | `/` | The portfolio. Printing it prints the plain resume instead. |
+| `/portfolio` | Hidden page of sites Aaron has built. Not linked anywhere and marked noindex; share it by direct link. Edit `builtSites` in `src/data/aaron.ts`; screenshots are in `public/portfolio/`. |
 | `/resume` | The plain, print-ready resume. Same content. Good for printing or pasting into an ATS. |
 | `/AaronAdamsResume2026.pdf` | The downloadable PDF. Replace `public/AaronAdamsResume2026.pdf` to update it. |
 

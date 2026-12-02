@@ -1,0 +1,116 @@
+---
+/**
+ * Hidden page: not linked from the site, marked noindex. Share it by direct link: /portfolio
+ * Content comes from builtSites in src/data/aaron.ts; screenshots are in public/portfolio/.
+ */
+import Base from '../layouts/Base.astro';
+import { person, builtSites } from '../data/aaron';
+---
+<Base
+  title="Sites I've built · Aaron Adams"
+  description="Websites built by Aaron Adams: Mobili, New Ground Foundation and NXT Soccer."
+  noindex
+>
+  <section class="pf-hero" aria-labelledby="pf-h">
+    <p class="eyebrow">Portfolio</p>
+    <h1 id="pf-h" class="pf-h">Sites I've built.</h1>
+    <p class="pf-sub">Three live sites I've built, from a marketplace to a nonprofit to my own company.</p>
+    <nav class="pf-jump" aria-label="Jump to a site">
+      {builtSites.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}
+    </nav>
+  </section>
+
+  {builtSites.map((s, i) => (
+    <section id={s.id} class={`pf-site ${i % 2 ? 'pf-alt' : ''}`} aria-labelledby={`${s.id}-h`} style={`--accent:${s.accent}`}>
+      <div class="pf-in">
+        <div class="pf-copy">
+          <p class="pf-kind">{s.kind}</p>
+          <h2 id={`${s.id}-h`} class="pf-name">{s.name}</h2>
+          <p class="pf-summary">{s.summary}</p>
+          <p class="pf-detail">{s.detail}</p>
+          <dl class="pf-meta">
+            <div><dt>Site</dt><dd><a href={s.url} rel="noopener">{s.domain}</a></dd></div>
+            <div><dt>Built with</dt><dd>{s.builtWith}</dd></div>
+          </dl>
+          <a class="pill" href={s.url} rel="noopener">Visit {s.domain}<span class="sr-only"> (opens the live site)</span> <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <a class="pf-stage" href={s.url} rel="noopener" tabindex="-1" aria-hidden="true">
+          <div class="browser">
+            <div class="browser-bar">
+              <span class="lights"><i></i><i></i><i></i></span>
+              <span class="url">{s.domain}</span>
+            </div>
+            <img
+              src={`/portfolio/${s.id}-desktop-900.webp`}
+              srcset={`/portfolio/${s.id}-desktop-900.webp 900w, /portfolio/${s.id}-desktop.webp 1600w`}
+              sizes="(min-width: 1000px) 640px, 92vw"
+              width="900" height="563" alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+            />
+          </div>
+          <div class="phone">
+            <img src={`/portfolio/${s.id}-phone.webp`} width="600" height="1020" alt="" loading="lazy" decoding="async" />
+          </div>
+        </a>
+      </div>
+    </section>
+  ))}
+
+  <section class="pf-end" aria-labelledby="pf-end-h">
+    <h2 id="pf-end-h">Want the story behind them?</h2>
+    <p>I'm happy to walk through how each one came together.</p>
+    <div class="pf-end-btns">
+      <a class="pill" href={`mailto:${person.email}`}>Email me</a>
+      <a class="pill pill-ghost" href="/">See my full profile</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pf-hero { text-align: center; padding: 4.5rem 1.25rem 3.5rem; }
+  .eyebrow { margin: 0 0 .35rem; font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 600; color: var(--muted); }
+  .pf-h { margin: 0; font-size: clamp(3rem, 9vw, 6rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+  .pf-sub { max-width: 36rem; margin: 1.25rem auto 0; font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 500; color: var(--ink-2); }
+  .pf-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 2rem; }
+  .pf-jump a { color: var(--blue-ink); text-decoration: none; }
+  .pf-jump a::after { content: ' ›'; }
+  .pf-jump a:hover { text-decoration: underline; }
+
+  .pf-site { padding: 5rem 0; background: var(--mist); }
+  .pf-alt { background: var(--paper); }
+  .pf-in { max-width: 75rem; margin: 0 auto; padding: 0 1.25rem; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 1000px) {
+    .pf-in { grid-template-columns: 22rem 1fr; gap: 4rem; }
+    .pf-alt .pf-in { grid-template-columns: 1fr 22rem; }
+    .pf-alt .pf-copy { order: 2; }
+  }
+  .pf-kind { margin: 0 0 .4rem; font-size: .9rem; font-weight: 600; color: var(--accent); }
+  .pf-name { margin: 0 0 .75rem; font-size: clamp(2.2rem, 5vw, 3.25rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; }
+  .pf-summary { margin: 0 0 .75rem; font-size: 1.3rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+  .pf-detail { margin: 0 0 1.5rem; color: var(--ink-2); }
+  .pf-meta { margin: 0 0 1.75rem; border-top: 1px solid var(--line); }
+  .pf-meta div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .pf-meta dt { color: var(--muted); }
+  .pf-meta dd { margin: 0; }
+  .pf-meta a { color: var(--blue-ink); text-decoration: none; }
+  .pf-meta a:hover { text-decoration: underline; }
+
+  /* device stage */
+  .pf-stage { position: relative; display: block; padding: 0 0 2.5rem; }
+  .browser { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 30px 60px -20px rgba(0,0,0,.28); border: 1px solid rgba(0,0,0,.08); margin-right: 12%; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .browser-bar { display: flex; align-items: center; gap: .75rem; height: 2.1rem; padding: 0 .85rem; background: #f2f2f4; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .lights { display: flex; gap: .4rem; }
+  .lights i { width: .65rem; height: .65rem; border-radius: 50%; background: #ff5f57; }
+  .lights i:nth-child(2) { background: #febc2e; } .lights i:nth-child(3) { background: #28c840; }
+  .url { flex: 1; max-width: 18rem; margin: 0 auto; text-align: center; font-size: .72rem; color: var(--muted); background: #fff; border-radius: 6px; padding: .2rem .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .browser img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .phone { position: absolute; right: 0; bottom: 0; width: 26%; min-width: 7rem; border-radius: 1.6rem; padding: .45rem; background: #1d1d1f; box-shadow: 0 30px 50px -18px rgba(0,0,0,.45); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .phone img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; border-radius: 1.2rem; }
+  .pf-stage:hover .browser { transform: translateY(-4px); }
+  .pf-stage:hover .phone { transform: translateY(-8px); }
+
+  .pf-end { text-align: center; padding: 5.5rem 1.25rem 6rem; }
+  .pf-end h2 { margin: 0 0 .75rem; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -.035em; }
+  .pf-end p { max-width: 32rem; margin: 0 auto 1.75rem; color: var(--ink-2); }
+  .pf-end-btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+</style>
